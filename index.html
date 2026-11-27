@@ -1,0 +1,181 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Cosy — votre vidéothèque en VHS et en DVD</title>
+<meta name="description" content="Cosy range vos films en cassettes VHS et en DVD dans un salon des années 90. Gratuit pour Mac, avec l’appli iPhone.">
+<meta name="color-scheme" content="dark">
+<meta name="theme-color" content="#120d0a">
+<link rel="icon" href="img/cosy.png">
+<link rel="apple-touch-icon" href="img/cosy.png">
+<meta property="og:title" content="Cosy pour Mac">
+<meta property="og:description" content="Vos films en VHS et en DVD, dans un salon des années 90, un soir de pluie.">
+<meta property="og:image" content="https://cosy-vhs.github.io/img/magnetoscope.jpg">
+<style>
+  @font-face { font-family: Kalam; src: url("fonts/Kalam-Bold.ttf") format("truetype"); font-weight: 700; font-display: swap; }
+  :root {
+    --bg: #120d0a; --bg2: #1c1410; --ink: #f2e5cd; --soft: rgba(242, 229, 205, .72); --faint: rgba(242, 229, 205, .5);
+    --amber: #e8a54a; --amber2: #f4c27a; --line: rgba(242, 229, 205, .12); --card: rgba(255, 236, 205, .045);
+  }
+  * { box-sizing: border-box; }
+  html { -webkit-text-size-adjust: 100%; }
+  body {
+    margin: 0; background: var(--bg); color: var(--ink);
+    font: 17px/1.55 -apple-system, BlinkMacSystemFont, "Segoe UI", system-ui, sans-serif;
+    background-image: radial-gradient(1100px 700px at 12% -10%, rgba(255, 176, 96, .16), transparent 60%);
+  }
+  a { color: var(--amber2); }
+  .wrap { max-width: 980px; margin: 0 auto; padding: 0 20px; }
+  header.hero { position: relative; text-align: center; padding-top: 56px; }
+  .icon { width: 112px; height: 112px; filter: drop-shadow(0 14px 28px rgba(0, 0, 0, .55)); }
+  h1 { font-family: Kalam, "Marker Felt", cursive; font-weight: 700; font-size: 64px; line-height: 1; margin: 14px 0 6px; letter-spacing: .5px; }
+  .tag { font-size: 20px; color: var(--soft); margin: 0 auto 26px; max-width: 34em; }
+  .download {
+    display: inline-flex; align-items: center; gap: 12px; padding: 16px 30px; border-radius: 999px;
+    background: linear-gradient(180deg, var(--amber2), var(--amber)); color: #2a1a0c; font-weight: 700; font-size: 19px;
+    text-decoration: none; box-shadow: 0 10px 30px rgba(232, 165, 74, .28), inset 0 1px 0 rgba(255, 255, 255, .45);
+  }
+  .download:hover { filter: brightness(1.06); }
+  .download svg { width: 22px; height: 22px; }
+  .meta { color: var(--faint); font-size: 14px; margin-top: 12px; }
+  .scene { margin: 38px auto 0; max-width: 980px; border-radius: 22px; overflow: hidden; border: 1px solid var(--line);
+    box-shadow: 0 30px 80px rgba(0, 0, 0, .55); }
+  .scene img { display: block; width: 100%; height: auto; }
+  .phone { display: none; margin: 22px auto 0; max-width: 560px; padding: 16px 18px; border-radius: 18px; background: var(--card);
+    border: 1px solid var(--line); color: var(--soft); font-size: 15px; }
+  .phone button { margin-top: 10px; font: inherit; font-weight: 600; color: #2a1a0c; background: var(--amber); border: 0;
+    border-radius: 999px; padding: 9px 18px; }
+  html.ios .phone { display: block; }
+  section { padding: 54px 0 0; }
+  h2 { font-family: Kalam, "Marker Felt", cursive; font-weight: 700; font-size: 34px; margin: 0 0 18px; }
+  .steps { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; counter-reset: s; }
+  .step { background: var(--card); border: 1px solid var(--line); border-radius: 18px; padding: 20px 20px 18px; }
+  .step::before { counter-increment: s; content: counter(s); display: inline-grid; place-items: center; width: 30px; height: 30px;
+    border-radius: 50%; background: var(--amber); color: #2a1a0c; font-weight: 800; margin-bottom: 10px; }
+  .step p { margin: 0; color: var(--soft); }
+  .step b { color: var(--ink); }
+  p.lead { color: var(--soft); max-width: 46em; margin: 0 0 10px; }
+  code { font: 15px/1.4 ui-monospace, SFMono-Regular, Menlo, monospace; background: rgba(255, 255, 255, .06); padding: 2px 6px; border-radius: 6px; }
+  .tree { font: 15px/1.7 ui-monospace, SFMono-Regular, Menlo, monospace; color: var(--soft); background: var(--card);
+    border: 1px solid var(--line); border-radius: 16px; padding: 16px 20px; display: inline-block; }
+  footer { margin: 64px 0 40px; padding-top: 22px; border-top: 1px solid var(--line); color: var(--faint); font-size: 14px;
+    display: flex; justify-content: space-between; gap: 12px; flex-wrap: wrap; }
+  .lang { background: none; border: 1px solid var(--line); color: var(--soft); border-radius: 999px; padding: 4px 12px; font: inherit; cursor: pointer; }
+  [data-l="en"] { display: none; }
+  html[lang="en"] [data-l="fr"] { display: none; }
+  html[lang="en"] [data-l="en"] { display: revert; }
+  @media (max-width: 760px) {
+    h1 { font-size: 52px; }
+    .tag { font-size: 18px; }
+    .steps { grid-template-columns: 1fr; }
+    header.hero { padding-top: 40px; }
+    .meta { font-size: 13px; }
+  }
+</style>
+</head>
+<body>
+<header class="hero wrap">
+  <img class="icon" src="img/cosy.png" alt="" width="112" height="112">
+  <h1>Cosy</h1>
+  <p class="tag">
+    <span data-l="fr">Vos films en cassettes VHS et en DVD, dans un salon des années 90, un soir de pluie.</span>
+    <span data-l="en">Your films as VHS tapes and DVDs, in a 1990s living room on a rainy evening.</span>
+  </p>
+  <a class="download" href="https://github.com/cosy-vhs/cosy-vhs.github.io/releases/latest/download/Cosy.dmg">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12m0 0-5-5m5 5 5-5M4 19h16"/></svg>
+    <span data-l="fr">Télécharger pour Mac</span><span data-l="en">Download for Mac</span>
+  </a>
+  <div class="meta">
+    <span data-l="fr">Gratuit · macOS 14 ou plus · Apple Silicon et Intel · notarisée par Apple</span>
+    <span data-l="en">Free · macOS 14 or later · Apple Silicon and Intel · notarized by Apple</span>
+  </div>
+  <div class="phone" id="phone">
+    <span data-l="fr">Vous êtes sur un iPhone : Cosy pour Mac s’installe sur le Mac. Envoyez-vous ce lien (AirDrop, Messages…) et ouvrez-le sur le Mac.</span>
+    <span data-l="en">You are on an iPhone: Cosy for Mac installs on the Mac. Send yourself this link (AirDrop, Messages…) and open it on the Mac.</span>
+    <br><button type="button" id="share"><span data-l="fr">Envoyer au Mac</span><span data-l="en">Send to the Mac</span></button>
+  </div>
+  <div class="scene"><img src="img/magnetoscope.jpg" alt="" width="1440" height="900"></div>
+</header>
+
+<main class="wrap">
+  <section>
+    <h2><span data-l="fr">Installer</span><span data-l="en">Install</span></h2>
+    <div class="steps">
+      <div class="step">
+        <p data-l="fr"><b>Téléchargez Cosy.dmg</b> avec le bouton ci-dessus, puis ouvrez-le.</p>
+        <p data-l="en"><b>Download Cosy.dmg</b> with the button above, then open it.</p>
+      </div>
+      <div class="step">
+        <p data-l="fr"><b>Glissez la cassette dans le magnétoscope</b> : c’est le dossier Applications.</p>
+        <p data-l="en"><b>Drag the tape into the VCR</b>: it is the Applications folder.</p>
+      </div>
+      <div class="step">
+        <p data-l="fr"><b>Ouvrez Cosy</b> (une cassette dans la barre des menus) et choisissez le dossier de vos vidéos.</p>
+        <p data-l="en"><b>Open Cosy</b> (a tape in the menu bar) and choose the folder of your videos.</p>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <h2><span data-l="fr">Avec l’iPhone</span><span data-l="en">With the iPhone</span></h2>
+    <p class="lead" data-l="fr">Dans l’appli Cosy de l’iPhone, choisissez <b>Sur un Mac</b> puis <b>Scanner le code</b>. Sur le Mac, cliquez sur <b>Connecter un iPhone</b> : le code s’affiche. Vos films restent sur le Mac ; l’iPhone les lit chez vous, par le Wi‑Fi.</p>
+    <p class="lead" data-l="en">In the Cosy app on the iPhone, choose <b>On a Mac</b>, then <b>Scan the code</b>. On the Mac, click <b>Connect an iPhone</b>: the code appears. Your films stay on the Mac; the iPhone plays them at home, over Wi‑Fi.</p>
+  </section>
+
+  <section>
+    <h2><span data-l="fr">Ranger vos films</span><span data-l="en">Arrange your films</span></h2>
+    <p class="lead" data-l="fr">Dans votre dossier, deux dossiers décident du support : <code>VHS</code> et <code>DVD</code>. Chaque dossier dedans devient une étagère, chaque sous-dossier un coffret.</p>
+    <p class="lead" data-l="en">In your folder, two folders decide the medium: <code>VHS</code> and <code>DVD</code>. Each folder inside becomes a shelf, each subfolder a box set.</p>
+    <div class="tree">VHS/Films/E.T.avi<br>VHS/Séries/Ma série/S01E01.mkv<br>DVD/Films/Mon film.mp4</div>
+  </section>
+
+  <section id="confidentialite">
+    <h2><span data-l="fr">Vie privée</span><span data-l="en">Privacy</span></h2>
+    <p class="lead" data-l="fr">Cosy ne collecte rien et ne demande aucun compte. Vos vidéos ne quittent jamais votre Mac ni votre iPhone : l’iPhone les lit directement sur votre Mac, chez vous. Si vous l’acceptez, Cosy cherche les affiches et les résumés sur Wikipédia ; seuls les titres des films sont envoyés. Ni publicité ni traceur, sur l’appli comme sur ce site.</p>
+    <p class="lead" data-l="en">Cosy collects nothing and needs no account. Your videos never leave your Mac or your iPhone: the iPhone plays them straight from your Mac, at home. If you agree, Cosy looks for posters and summaries on Wikipedia; only the titles of the films are sent. No ads, no trackers, in the app or on this site.</p>
+  </section>
+
+  <section>
+    <h2><span data-l="fr">Licences</span><span data-l="en">Licences</span></h2>
+    <p class="lead" data-l="fr">Cosy pour Mac embarque Python (licence PSF), ffmpeg (LGPL 2.1 : sa source et sa recette de compilation sont jointes à chaque version), three.js (MIT) et des polices sous licence OFL. Le détail est dans <a href="https://github.com/cosy-vhs/cosy-vhs.github.io/blob/main/THIRD_PARTY.md">THIRD_PARTY.md</a> et dans <a href="https://github.com/cosy-vhs/cosy-vhs.github.io/releases">les versions</a>.</p>
+    <p class="lead" data-l="en">Cosy for Mac carries Python (PSF licence), ffmpeg (LGPL 2.1: its source and its build recipe come with every release), three.js (MIT) and fonts under the OFL. Details in <a href="https://github.com/cosy-vhs/cosy-vhs.github.io/blob/main/THIRD_PARTY.md">THIRD_PARTY.md</a> and in <a href="https://github.com/cosy-vhs/cosy-vhs.github.io/releases">the releases</a>.</p>
+  </section>
+
+  <footer>
+    <span>Cosy · 2026</span>
+    <button type="button" class="lang" id="lang">English</button>
+  </footer>
+</main>
+
+<script>
+  (() => {
+    const root = document.documentElement;
+    const saved = (() => { try { return localStorage.getItem('lang'); } catch { return null; } })();
+    const want = new URLSearchParams(location.search).get('lang') || saved || ((navigator.language || 'fr').startsWith('fr') ? 'fr' : 'en');
+    const set = (l) => {
+      root.lang = l;
+      document.getElementById('lang').textContent = l === 'fr' ? 'English' : 'Français';
+      document.title = l === 'fr' ? 'Cosy — votre vidéothèque en VHS et en DVD' : 'Cosy — your video library as VHS and DVD';
+    };
+    set(want === 'en' ? 'en' : 'fr');
+    document.getElementById('lang').addEventListener('click', () => {
+      const l = root.lang === 'fr' ? 'en' : 'fr';
+      set(l);
+      try { localStorage.setItem('lang', l); } catch {}
+    });
+    // on an iPhone or an iPad: the Mac is where Cosy for Mac goes; the link is sent there
+    if (/iPhone|iPad|iPod/.test(navigator.userAgent) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1)) {
+      root.classList.add('ios');
+    }
+    document.getElementById('share').addEventListener('click', async () => {
+      const url = 'https://cosy-vhs.github.io/';
+      try {
+        if (navigator.share) await navigator.share({ title: 'Cosy pour Mac', url });
+        else { await navigator.clipboard.writeText(url); }
+      } catch {}
+    });
+  })();
+</script>
+</body>
+</html>

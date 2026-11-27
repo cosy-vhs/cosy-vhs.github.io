@@ -1,0 +1,139 @@
+# Composants tiers
+
+Cosy n'embarque que du code et des polices sous licences libres. Les fichiers vendorisés sont gardés à l'identique
+(leurs empreintes SHA-256 sont vérifiées par `tools/vendor_three.py --check` et `tools/vendor_fonts.py --check`).
+
+## Bibliothèque JavaScript
+
+| Composant | Version | Licence | Source | Dans le dépôt |
+|---|---|---|---|---|
+| three.js | 0.187.0 (r187) | MIT — © 2010-2026 three.js authors | paquet npm `three` (`https://registry.npmjs.org/three/-/three-0.187.0.tgz`, intégrité sha512 vérifiée) | `web/vendor/three-0.187.0/` (avec `LICENSE`, `SHA256SUMS`, `SOURCE.json`) |
+
+Seuls les fichiers utilisés sont vendorisés : `build/three.module.js`, `build/three.core.js` et quelques addons de
+`examples/jsm/` (post-traitement, shaders associés, `RoundedBoxGeometry`, `BufferGeometryUtils`,
+`RectAreaLight*Lib`, `RoomEnvironment`, `GLTFLoader` avec `SkeletonUtils`).
+
+## Polices (SIL Open Font License 1.1)
+
+Chaque dossier de `web/vendor/fonts/` contient le texte intégral de sa licence (`OFL.txt`), reproduit tel quel,
+avec les mentions de droits d'auteur que l'OFL impose de conserver. Sources épinglées dans
+`web/vendor/fonts/FONTS.lock.json` : dépôt `github.com/google/fonts` au commit
+`6ebe737e44fd64ee736bbc6feed6136a6dbfd222`, et la version v0.46 de DSEG.
+
+| Famille | Fichiers | Titulaire des droits | Source |
+|---|---|---|---|
+| Anton | Regular | The Anton Project Authors | `google/fonts` `ofl/anton` |
+| Righteous | Regular | Brian J. Bonislawsky DBA Astigmatic (AOETI) | `google/fonts` `ofl/righteous` |
+| Cinzel | variable (400–900) | The Cinzel Project Authors | `google/fonts` `ofl/cinzel` |
+| Monoton | Regular | Vernon Adams | `google/fonts` `ofl/monoton` |
+| Archivo Narrow | variable (400–700) | The Archivo Narrow Project Authors | `google/fonts` `ofl/archivonarrow` |
+| Barlow Condensed | Regular, SemiBold, Bold | The Barlow Project Authors | `google/fonts` `ofl/barlowcondensed` |
+| Kalam | Regular, Bold | Indian Type Foundry | `google/fonts` `ofl/kalam` |
+| VT323 | Regular | The VT323 Project Authors | `google/fonts` `ofl/vt323` |
+| Atkinson Hyperlegible | Regular, Bold | Braille Institute of America, Inc. | `google/fonts` `ofl/atkinsonhyperlegible` |
+| DSEG7 Classic, DSEG14 Classic | Regular, Bold | keshikan (nom de police réservé « DSEG ») | `github.com/keshikan/DSEG`, version v0.46 (`fonts-DSEG_v046.zip`) |
+
+Les variantes variables de Cinzel et d'Archivo Narrow sont renommées `*-Variable.ttf` (sans crochets) ; leur
+contenu est inchangé.
+
+## ffmpeg (non redistribué)
+
+ffmpeg et ffprobe (licence GPL v3 pour les versions « essentials » de gyan.dev ; LGPL/GPL selon la compilation)
+ne sont **pas** dans le dépôt. Cosy utilise l'ffmpeg déjà installé (réglage `ffmpeg.dir`, `PATH`, Homebrew…) ou,
+sous Windows, le lanceur propose de télécharger l'archive officielle de `github.com/GyanD/codexffmpeg` décrite
+dans `tools/ffmpeg.lock.json` (SHA-256 épinglé) vers `tools/ffmpeg/`, dossier ignoré par git. Les licences
+d'ffmpeg accompagnent l'archive téléchargée.
+
+## Contenus récupérés à l'exécution (jamais dans le dépôt)
+
+- **Textes de Wikipédia** (résumés) : licence Creative Commons Attribution - Partage dans les mêmes conditions 4.0
+  (CC BY-SA 4.0). Ils sont mis en cache dans le dossier de données de l'utilisateur et crédités sur les jaquettes et
+  dans la carte de gros plan (« Wikipédia — CC BY-SA 4.0 »).
+- **Données de Wikidata** : CC0.
+- **Affiches** (Wikimedia Commons, Wikipédia) : licences variées, parfois non libres. Elles sont téléchargées pour
+  un usage privé, gardées dans le cache local de l'utilisateur, jamais commitées ni redistribuées.
+- Seuls des titres nettoyés sont envoyés à Wikimédia, avec un User-Agent anonyme (`Cosy/<version> (vidéothèque
+  locale) Python-urllib/<x.y>`).
+
+## Textures photographiées (redistribuées)
+
+Elles proviennent de [Poly Haven](https://polyhaven.com) et sont placées sous **CC0 1.0** (domaine public, sans
+attribution obligatoire). Elles sont rangées dans `web/assets/tex/<nom>/` (`diff`, `nor`, `arm`, `rough`). On les
+récupère avec `tools/fetch_textures.py`, qui vérifie leurs empreintes md5.
+
+| Texture Poly Haven | Résolution | Usage |
+|---|---|---|
+| herringbone_parquet | 2k | parquet à bâtons rompus |
+| dark_wood | 2k (diffuse), 1k | meubles, bibliothèques, coffre de la télé |
+| velour_velvet | 1k (relief, rugosité) | velours du canapé |
+| ceiling_interior | 1k | plafond |
+| plaster_grey_04 | 1k (relief, rugosité) | grain de la peinture des boiseries |
+| dirty_carpet | 1k (relief, rugosité) | fibres du tapis |
+| rough_linen | 1k (relief, rugosité) | rideaux, abat-jour |
+| wool_boucle | 1k (relief) | laine du plaid |
+| book_pattern | 1k (relief) | toile des livres |
+
+## Meubles scannés (redistribués)
+
+Ce sont des modèles glTF de [Poly Haven](https://polyhaven.com), sous **CC0 1.0**, avec des textures 1k. Ils sont
+rangés dans `web/assets/models/<nom>/` (`.gltf`, `.bin`, `textures/`). On les récupère avec `tools/fetch_models.py`,
+qui vérifie leurs empreintes md5.
+
+| Modèle Poly Haven | Place dans la pièce |
+|---|---|
+| sofa_03 | le canapé (remplace le canapé procédural une fois chargé) |
+| throw_pillows_01 | coussins sur le canapé |
+| mid_century_lounge_chair | fauteuil en cuir, tourné vers la télé |
+| vintage_cabinet_01 | buffet en bois foncé contre le mur de droite |
+| hanging_picture_frame_02 | tableau au-dessus du canapé |
+| mantel_clock_01 | pendule sur le rebord de la fenêtre |
+| ceramic_vase_02 | vase dans le coin, côté fenêtre |
+| wicker_basket_02 | panier en osier au bout du canapé |
+
+## Sons enregistrés par l'utilisateur (non redistribués)
+
+Le dossier `sons/` du dossier de données accueille les enregistrements personnels de pluie et de tonnerre. Ils ne
+sont jamais commités : `*.mp3` est ignoré par git, et leur licence regarde l'utilisateur.
+
+## Outils de développement (hors exécution, non redistribués)
+
+| Outil | Version | Licence | Emplacement |
+|---|---|---|---|
+| puppeteer-core | 25.17.0 | Apache-2.0 | installé dans `build/devtools` (ignoré par git), voir `tests/e2e/package.json` |
+
+Les images factices de `web/mock/` sont générées par `tools/make_mock_data.py` avec les sources de test intégrées
+d'ffmpeg (motifs, fractales, dégradés) : aucune œuvre protégée. Les marques d'appareils (« Veillée », MV-12, DV-3)
+et les éditeurs vidéo (« Comète Vidéo », « Ciné-Lune », « Vidéo Grenier », « Nébuleuse ») sont fictifs.
+
+## Appli iPhone : FFmpeg (LGPL 2.1 ou ultérieure)
+
+Sans ordinateur, l'appli lit les formats qu'AVFoundation ne lit pas (MKV, AVI, WMV, VOB…) avec
+[FFmpeg](https://ffmpeg.org) 9.1, compilé par `tools/build_ffmpeg_ios.sh` (source officielle, somme de contrôle
+vérifiée) en bibliothèques statiques limitées aux démultiplexeurs et décodeurs, sans composant GPL. Le résultat
+(`apple/Vendor/FFmpeg.xcframework`) n'est pas dans le dépôt. Conformément à la LGPL, le script permet de le
+refaire, et donc de relier l'appli à une autre version de la bibliothèque.
+
+## Application Mac (Cosy.app) : Python et FFmpeg livrés
+
+`tools/build_mac_app.sh` fabrique Cosy.app, qui contient (rien de tout cela n'est dans le dépôt) :
+
+- **CPython 3.12** (licence PSF), dans la compilation relocalisable de
+  [python-build-standalone](https://github.com/astral-sh/python-build-standalone) (licence MPL 2.0 pour les
+  scripts de compilation), version épinglée par `tools/fetch_python_mac.py` (SHA-256 du fichier `SHA256SUMS`
+  officiel). Elle embarque aussi les bibliothèques de la bibliothèque standard (OpenSSL : Apache 2.0, SQLite :
+  domaine public, zlib, bzip2, xz, libffi, expat… sous leurs licences libres). Leurs textes sont dans
+  `python/lib/python3.12/` et dans les notes de la compilation ; les éléments inutiles au serveur (tests, IDLE,
+  Tk) sont retirés.
+- **FFmpeg 9.1** (LGPL 2.1 ou ultérieure), compilé par `tools/build_ffmpeg_mac.sh` depuis la source officielle
+  (somme de contrôle vérifiée), **sans composant GPL** ni libx264 : l'encodage H.264 passe par VideoToolbox, le
+  codeur matériel du Mac. La licence accompagne les binaires (`tools/ffmpeg/LICENSE.txt` dans l'appli) ; le
+  script permet de les refaire et de les remplacer, conformément à la LGPL.
+
+## Outils de développement (non livrés)
+
+- **XcodeGen** (MIT) fabrique le projet Xcode de `apple/` à partir de `apple/project.yml`. Il n'est pas dans le
+  dépôt.
+- Les modèles USDZ de `apple/Cosy/Resources/Models/` sont produits par notre propre code (three.js
+  `USDZExporter`, MIT, déjà vendorisé), puis compressés par `usdcrush` (outil de macOS). Ils contiennent les
+  textures et le canapé scanné de Poly Haven listés plus haut (CC0), réduits à 1024 px. La texture du bois des
+  étagères de l'appli est `dark_wood` (CC0), copiée depuis `web/assets/tex/`.
