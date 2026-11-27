@@ -1,17 +1,17 @@
 <!doctype html>
-<html lang="fr">
+<html lang="en">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Cosy — votre vidéothèque en VHS et en DVD</title>
-<meta name="description" content="Cosy range vos films en cassettes VHS et en DVD dans un salon des années 90. Gratuit pour Mac, avec l’appli iPhone.">
+<title>Cosy — your video library as VHS and DVD</title>
+<meta name="description" content="Cosy turns your films into VHS tapes and DVDs in a 1990s living room. Free for Mac, with the iPhone app.">
 <meta name="color-scheme" content="dark">
 <meta name="theme-color" content="#120d0a">
 <link rel="icon" href="img/cosy.png">
 <link rel="apple-touch-icon" href="img/cosy.png">
-<meta property="og:title" content="Cosy pour Mac">
-<meta property="og:description" content="Vos films en VHS et en DVD, dans un salon des années 90, un soir de pluie.">
-<meta property="og:image" content="https://cosy-vhs.github.io/img/magnetoscope.jpg">
+<meta property="og:title" content="Cosy for Mac">
+<meta property="og:description" content="Your films as VHS tapes and DVDs, in a 1990s living room on a rainy evening.">
+<meta property="og:image" content="https://cosy-vhs.github.io/img/scene-en.jpg">
 <style>
   @font-face { font-family: Kalam; src: url("fonts/Kalam-Bold.ttf") format("truetype"); font-weight: 700; font-display: swap; }
   :root {
@@ -95,7 +95,7 @@
     <span data-l="en">You are on an iPhone: Cosy for Mac installs on the Mac. Send yourself this link (AirDrop, Messages…) and open it on the Mac.</span>
     <br><button type="button" id="share"><span data-l="fr">Envoyer au Mac</span><span data-l="en">Send to the Mac</span></button>
   </div>
-  <div class="scene"><img src="img/magnetoscope.jpg" alt="" width="1440" height="900"></div>
+  <div class="scene"><img id="scene" src="img/scene-en.jpg" alt="" width="1440" height="900"></div>
 </header>
 
 <main class="wrap">
@@ -152,11 +152,13 @@
   (() => {
     const root = document.documentElement;
     const saved = (() => { try { return localStorage.getItem('lang'); } catch { return null; } })();
-    const want = new URLSearchParams(location.search).get('lang') || saved || ((navigator.language || 'fr').startsWith('fr') ? 'fr' : 'en');
+    // English first, French one click away (and ?lang=fr)
+    const want = new URLSearchParams(location.search).get('lang') || saved || 'en';
     const set = (l) => {
       root.lang = l;
       document.getElementById('lang').textContent = l === 'fr' ? 'English' : 'Français';
       document.title = l === 'fr' ? 'Cosy — votre vidéothèque en VHS et en DVD' : 'Cosy — your video library as VHS and DVD';
+      document.getElementById('scene').src = l === 'fr' ? 'img/scene-fr.jpg' : 'img/scene-en.jpg';
     };
     set(want === 'en' ? 'en' : 'fr');
     document.getElementById('lang').addEventListener('click', () => {
@@ -171,7 +173,7 @@
     document.getElementById('share').addEventListener('click', async () => {
       const url = 'https://cosy-vhs.github.io/';
       try {
-        if (navigator.share) await navigator.share({ title: 'Cosy pour Mac', url });
+        if (navigator.share) await navigator.share({ title: root.lang === 'fr' ? 'Cosy pour Mac' : 'Cosy for Mac', url });
         else { await navigator.clipboard.writeText(url); }
       } catch {}
     });
