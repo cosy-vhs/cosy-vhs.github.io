@@ -137,3 +137,23 @@ refaire, et donc de relier l'appli à une autre version de la bibliothèque.
   `USDZExporter`, MIT, déjà vendorisé), puis compressés par `usdcrush` (outil de macOS). Ils contiennent les
   textures et le canapé scanné de Poly Haven listés plus haut (CC0), réduits à 1024 px. La texture du bois des
   étagères de l'appli est `dark_wood` (CC0), copiée depuis `web/assets/tex/`.
+
+## Films de la démonstration (appli iPhone, téléchargés à la demande, jamais livrés avec l'appli)
+
+« Télécharger des films libres » récupère sur Wikimedia Commons, en 480p, des films libres partout ; leurs crédits
+sont affichés dans l'appli (Réglages › Les vidéos › Télécharger des films libres) :
+
+| Film | Auteur | Licence |
+|---|---|---|
+| Elephants Dream (2006) | Blender Foundation | CC BY 2.5 |
+| Big Buck Bunny (2008) | Blender Foundation | CC BY 3.0 |
+| Sintel (2010) | Blender Foundation | CC BY 3.0 |
+| Tears of Steel (2012) | Blender Foundation | CC BY 3.0 |
+| Cosmos Laundromat (2015) | Blender Institute | CC BY-SA 3.0 |
+| Spring (2019) | Blender Animation Studio | CC BY 4.0 |
+| Sprite Fright (2021) | Blender Studio | CC BY 4.0 |
+
+Les affiches officielles des sept films Blender viennent aussi de Wikimedia Commons, sous la même licence que leur film .
+
+Les quatre vidéos livrées avec l'appli (`apple/Cosy/Resources/Demo`) sont dessinées par ffmpeg lui-même
+(`tools/make_demo_videos.sh`) : aucun droit.
