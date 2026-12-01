@@ -157,3 +157,30 @@ Les affiches officielles des sept films Blender viennent aussi de Wikimedia Comm
 
 Les quatre vidéos livrées avec l'appli (`apple/Cosy/Resources/Demo`) sont dessinées par ffmpeg lui-même
 (`tools/make_demo_videos.sh`) : aucun droit.
+
+## Appli Android (`android/`) : bibliothèques livrées dans l'APK
+
+Toutes sont récupérées par Gradle (Google Maven, Maven Central) aux versions de `android/gradle/libs.versions.toml`.
+
+| Composant | Version | Licence |
+|---|---|---|
+| Filament, gltfio, filament-utils (Google) | 1.81.0 | Apache 2.0 |
+| AndroidX : Compose, Material 3, Activity, Core, Lifecycle, WebKit, Window, CameraX, SplashScreen | voir le catalogue | Apache 2.0 |
+| Media3 ExoPlayer (HLS, OkHttp, Decoder) | 1.11.1 | Apache 2.0 |
+| Extension FFmpeg de Media3 (`android/app/src/main/java/androidx/media3/decoder/ffmpeg`, `src/main/cpp/media3`, copiée de la version 1.11.1, licence jointe) | 1.11.1 | Apache 2.0 |
+| OkHttp (Square) | 5.5.1 | Apache 2.0 |
+| ZXing core (lecture des codes QR) | 3.5.4 | Apache 2.0 |
+| kotlinx.coroutines, kotlinx.serialization (JetBrains) | 1.11.0, 1.13.0 | Apache 2.0 |
+
+**FFmpeg 9.1** (LGPL 2.1 ou ultérieure) : le son qu'Android ne décode pas (AC3, E-AC3, DTS, TrueHD…, par l'extension
+de Media3) et les vidéos qu'il ne lit pas du tout (WMV, Theora, RealVideo…, par `src/main/cpp/film.c`). Compilé par
+`tools/build_ffmpeg_android.sh` depuis la source officielle (somme de contrôle vérifiée), limité aux démultiplexeurs et
+décodeurs, sans composant GPL, en **bibliothèques partagées** (`libavformat.so`, `libavcodec.so`…) livrées telles quelles
+dans l'APK : conformément à la LGPL, on peut les remplacer par une autre version compilée de la même façon. Le résultat
+(`android/vendor/ffmpeg`) n'est pas dans le dépôt. La source de FFmpeg et le script accompagnent chaque version publiée.
+
+Les modèles 3D de l'appli (`android/app/src/main/assets/models/*.glb`) sont exportés de la pièce web par
+`tools/export_glb.mjs` : ils contiennent les textures CC0 et les meubles scannés CC0 listés plus haut.
+
+Outils de développement (non livrés) : les outils de Filament pour Mac (`matc`, `cmgen`, version 1.81.0, Apache 2.0),
+dans `build/devtools/filament`, téléchargés depuis les versions publiées de Filament sur GitHub.
