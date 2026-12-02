@@ -1,0 +1,120 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Cosy VHS on iPhone Duo</title>
+<meta name="description" content="Cosy VHS on iPhone Duo: your films as VHS tapes in a 1990s living room. Closed, the cover screen is the front door; half-folded, the TV is on top and the VCR below.">
+<meta name="color-scheme" content="dark">
+<meta name="theme-color" content="#120d0a">
+<link rel="icon" href="../img/cosy.png">
+<link rel="apple-touch-icon" href="../img/cosy.png">
+<meta property="og:title" content="Cosy VHS on iPhone Duo">
+<meta property="og:description" content="Rediscover the films of your childhood the way you first discovered them.">
+<meta property="og:image" content="https://cosy-vhs.github.io/duo/poster.jpg">
+<meta property="og:video" content="https://cosy-vhs.github.io/duo/cosy-duo-demo.mp4">
+<style>
+  @font-face { font-family: Kalam; src: url("../fonts/Kalam-Bold.ttf") format("truetype"); font-weight: 700; font-display: swap; }
+  :root {
+    --bg: #120d0a; --ink: #f2e5cd; --soft: rgba(242, 229, 205, .72); --faint: rgba(242, 229, 205, .5);
+    --amber: #e8a54a; --amber2: #f4c27a; --line: rgba(242, 229, 205, .12); --card: rgba(255, 236, 205, .045);
+  }
+  * { box-sizing: border-box; }
+  html { -webkit-text-size-adjust: 100%; }
+  body {
+    margin: 0; background: var(--bg); color: var(--ink);
+    font: 17px/1.55 -apple-system, BlinkMacSystemFont, "Segoe UI", system-ui, sans-serif;
+    background-image: radial-gradient(1100px 700px at 12% -10%, rgba(255, 176, 96, .16), transparent 60%);
+  }
+  a { color: var(--amber2); }
+  .wrap { max-width: 980px; margin: 0 auto; padding: 0 20px; }
+  .grid { display: grid; grid-template-columns: minmax(0, 420px) minmax(0, 1fr); gap: 40px; align-items: center; padding: 48px 0 0; }
+  video { display: block; width: 100%; aspect-ratio: 1080 / 1536; border-radius: 22px; background: #000;
+    border: 1px solid var(--line); box-shadow: 0 30px 80px rgba(0, 0, 0, .55); }
+  .icon { width: 72px; height: 72px; filter: drop-shadow(0 10px 22px rgba(0, 0, 0, .55)); }
+  h1 { font-family: Kalam, "Marker Felt", cursive; font-weight: 700; font-size: 52px; line-height: 1.02; margin: 10px 0 12px; }
+  .tag { font-size: 20px; color: var(--soft); margin: 0 0 22px; }
+  ol { margin: 0 0 26px; padding-left: 1.2em; color: var(--soft); }
+  ol li { margin-bottom: 8px; }
+  ol b { color: var(--ink); }
+  .store {
+    display: inline-flex; align-items: center; gap: 12px; padding: 15px 28px; border-radius: 999px;
+    background: linear-gradient(180deg, var(--amber2), var(--amber)); color: #2a1a0c; font-weight: 700; font-size: 18px;
+    text-decoration: none; box-shadow: 0 10px 30px rgba(232, 165, 74, .28), inset 0 1px 0 rgba(255, 255, 255, .45);
+  }
+  .store:hover { filter: brightness(1.06); }
+  .meta { color: var(--faint); font-size: 14px; margin-top: 12px; }
+  footer { margin: 56px 0 40px; padding-top: 22px; border-top: 1px solid var(--line); color: var(--faint); font-size: 14px;
+    display: flex; justify-content: space-between; gap: 12px; flex-wrap: wrap; align-items: center; }
+  .lang { background: none; border: 1px solid var(--line); color: var(--soft); border-radius: 999px; padding: 4px 12px; font: inherit; cursor: pointer; }
+  [data-l="en"] { display: none; }
+  html[lang="en"] [data-l="fr"] { display: none; }
+  html[lang="en"] [data-l="en"] { display: revert; }
+  @media (max-width: 760px) {
+    .grid { grid-template-columns: minmax(0, 1fr); gap: 26px; padding-top: 28px; }
+    video { max-width: 380px; margin: 0 auto; }
+    h1 { font-size: 42px; }
+    .tag { font-size: 18px; }
+  }
+</style>
+</head>
+<body>
+<main class="wrap">
+  <div class="grid">
+    <video src="cosy-duo-demo.mp4" poster="poster.jpg" autoplay muted loop playsinline controls preload="auto"></video>
+    <div>
+      <img class="icon" src="../img/cosy.png" alt="" width="72" height="72">
+      <h1>Cosy VHS <span data-l="fr">sur iPhone Duo</span><span data-l="en">on iPhone Duo</span></h1>
+      <p class="tag">
+        <span data-l="fr">Redécouvrir les films de notre enfance comme on les a découverts. Magique, nostalgique et réconfortant.</span>
+        <span data-l="en">Rediscover the films of your childhood the way you first discovered them. Magical, nostalgic and comforting.</span>
+      </p>
+      <ol>
+        <li data-l="fr"><b>Duo fermé</b> : l’écran extérieur est la porte du salon.</li>
+        <li data-l="en"><b>Closed</b>: the cover screen is the living room’s front door.</li>
+        <li data-l="fr"><b>Ouvert</b> : on entre, on choisit sa cassette, on déchire le film plastique.</li>
+        <li data-l="en"><b>Open</b>: step inside, pick a tape, tear the shrink-wrap.</li>
+        <li data-l="fr"><b>À moitié plié</b> : la télé en haut, le magnétoscope et ses touches en bas.</li>
+        <li data-l="en"><b>Half-folded</b>: the TV on top, the VCR and its buttons below.</li>
+        <li data-l="fr"><b>En bonus</b> : l’appli Apple TV, le même salon sur la grande télé.</li>
+        <li data-l="en"><b>Bonus</b>: the Apple TV app, the same living room on the big screen.</li>
+      </ol>
+      <a class="store" href="https://apps.apple.com/app/id6839969816">
+        <span data-l="fr">Voir sur l’App Store</span><span data-l="en">View on the App Store</span>
+      </a>
+      <div class="meta">
+        <span data-l="fr">iPhone, iPhone Duo et Apple TV · vos propres vidéos, ou celles de votre Mac avec <a href="../">Cosy pour Mac</a></span>
+        <span data-l="en">iPhone, iPhone Duo and Apple TV · your own videos, or your Mac’s with <a href="../">Cosy for Mac</a></span>
+      </div>
+    </div>
+  </div>
+
+  <footer>
+    <span>
+      <span data-l="fr">Film de la vidéo : <i>Big Buck Bunny</i> © 2008 Blender Foundation, CC BY 3.0.</span>
+      <span data-l="en">Film in the video: <i>Big Buck Bunny</i> © 2008 Blender Foundation, CC BY 3.0.</span>
+    </span>
+    <button type="button" class="lang" id="lang">English</button>
+  </footer>
+</main>
+
+<script>
+  (() => {
+    const root = document.documentElement;
+    const saved = (() => { try { return localStorage.getItem('lang'); } catch { return null; } })();
+    const want = new URLSearchParams(location.search).get('lang') || saved || 'en';
+    const set = (l) => {
+      root.lang = l;
+      document.getElementById('lang').textContent = l === 'fr' ? 'English' : 'Français';
+      document.title = l === 'fr' ? 'Cosy VHS sur iPhone Duo' : 'Cosy VHS on iPhone Duo';
+    };
+    set(want === 'fr' ? 'fr' : 'en');
+    document.getElementById('lang').addEventListener('click', () => {
+      const l = root.lang === 'fr' ? 'en' : 'fr';
+      set(l);
+      try { localStorage.setItem('lang', l); } catch {}
+    });
+  })();
+</script>
+</body>
+</html>
