@@ -4,12 +4,12 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Cosy — your video library as VHS and DVD</title>
-<meta name="description" content="Cosy turns your films into VHS tapes and DVDs in a 1990s living room, on your iPhone. Cosy for Mac lends it your videos, free.">
+<meta name="description" content="Cosy turns your films into VHS tapes and DVDs in a 1990s living room, on your iPhone and Apple TV. Cosy for Mac and Windows lends them your videos, free.">
 <meta name="color-scheme" content="dark">
 <meta name="theme-color" content="#120d0a">
 <link rel="icon" href="img/cosy.png">
 <link rel="apple-touch-icon" href="img/cosy.png">
-<meta property="og:title" content="Cosy for Mac">
+<meta property="og:title" content="Cosy for Mac and Windows">
 <meta property="og:description" content="Your films as VHS tapes and DVDs, in a 1990s living room on a rainy evening.">
 <meta property="og:image" content="https://cosy-vhs.github.io/img/scene-en.jpg">
 <style>
@@ -39,6 +39,10 @@
   .download:hover { filter: brightness(1.06); }
   .download svg { width: 22px; height: 22px; }
   .meta { color: var(--faint); font-size: 14px; margin-top: 12px; }
+  .downloads { display: flex; justify-content: center; flex-wrap: wrap; gap: 22px 34px; }
+  .dl { display: flex; flex-direction: column; align-items: center; }
+  html.win .dl-win { order: -1; }
+  .sub { color: var(--ink); font-weight: 700; margin: 22px 0 10px; }
   .scene { margin: 38px auto 0; max-width: 980px; border-radius: 22px; overflow: hidden; border: 1px solid var(--line);
     box-shadow: 0 30px 80px rgba(0, 0, 0, .55); }
   .scene img { display: block; width: 100%; height: auto; }
@@ -82,18 +86,32 @@
     <span data-l="fr">Vos films en cassettes VHS et en DVD, dans un salon des années 90, un soir de pluie.</span>
     <span data-l="en">Your films as VHS tapes and DVDs, in a 1990s living room on a rainy evening.</span>
   </p>
-  <a class="download" href="https://github.com/cosy-vhs/cosy-vhs.github.io/releases/latest/download/Cosy.dmg">
-    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12m0 0-5-5m5 5 5-5M4 19h16"/></svg>
-    <span data-l="fr">Télécharger pour Mac</span><span data-l="en">Download for Mac</span>
-  </a>
-  <div class="meta">
-    <span data-l="fr">Gratuit · macOS 14 ou plus · Apple Silicon et Intel · notarisée par Apple</span>
-    <span data-l="en">Free · macOS 14 or later · Apple Silicon and Intel · notarized by Apple</span>
+  <div class="downloads">
+    <div class="dl dl-mac">
+      <a class="download" href="https://github.com/cosy-vhs/cosy-vhs.github.io/releases/latest/download/Cosy.dmg">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12m0 0-5-5m5 5 5-5M4 19h16"/></svg>
+        <span data-l="fr">Télécharger pour Mac</span><span data-l="en">Download for Mac</span>
+      </a>
+      <div class="meta">
+        <span data-l="fr">Gratuit · macOS 14 ou plus · Apple Silicon et Intel · notarisée par Apple</span>
+        <span data-l="en">Free · macOS 14 or later · Apple Silicon and Intel · notarized by Apple</span>
+      </div>
+    </div>
+    <div class="dl dl-win">
+      <a class="download" href="https://apps.microsoft.com/detail/9N63LG324DQQ">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12m0 0-5-5m5 5 5-5M4 19h16"/></svg>
+        <span data-l="fr">Télécharger pour Windows</span><span data-l="en">Get it for Windows</span>
+      </a>
+      <div class="meta">
+        <span data-l="fr">Gratuit · Windows 10 et 11 · Microsoft Store</span>
+        <span data-l="en">Free · Windows 10 and 11 · Microsoft Store</span>
+      </div>
+    </div>
   </div>
   <div class="phone" id="phone">
-    <span data-l="fr">Vous êtes sur un iPhone : Cosy pour Mac s’installe sur le Mac. Envoyez-vous ce lien (AirDrop, Messages…) et ouvrez-le sur le Mac.</span>
-    <span data-l="en">You are on an iPhone: Cosy for Mac installs on the Mac. Send yourself this link (AirDrop, Messages…) and open it on the Mac.</span>
-    <br><button type="button" id="share"><span data-l="fr">Envoyer au Mac</span><span data-l="en">Send to the Mac</span></button>
+    <span data-l="fr">Vous êtes sur un iPhone : Cosy pour Mac et Windows s’installe sur l’ordinateur. Envoyez-vous ce lien (AirDrop, Messages, e-mail…) et ouvrez-le sur l’ordinateur.</span>
+    <span data-l="en">You are on an iPhone: Cosy for Mac and Windows installs on the computer. Send yourself this link (AirDrop, Messages, email…) and open it on the computer.</span>
+    <br><button type="button" id="share"><span data-l="fr">Envoyer le lien</span><span data-l="en">Send the link</span></button>
   </div>
   <div class="scene"><img id="scene" src="img/scene-en.jpg" alt="" width="1440" height="900"></div>
 </header>
@@ -101,8 +119,9 @@
 <main class="wrap">
   <section>
     <h2><span data-l="fr">Installer</span><span data-l="en">Install</span></h2>
-    <p class="lead" data-l="fr">Le salon est dans l’appli Cosy de l’iPhone. Cosy pour Mac garde vos vidéos et les lui prête, chez vous, par le Wi‑Fi ; il vit discrètement dans la barre des menus.</p>
-    <p class="lead" data-l="en">The living room is in the Cosy app on the iPhone. Cosy for Mac keeps your videos and lends them to it, at home, over Wi‑Fi; it lives quietly in the menu bar.</p>
+    <p class="lead" data-l="fr">Le salon est dans l’appli Cosy de l’iPhone et de l’Apple TV. Cosy pour Mac et Windows garde vos vidéos et les leur prête, chez vous, par le Wi‑Fi ; il vit discrètement dans la barre des menus du Mac, ou près de l’horloge sous Windows.</p>
+    <p class="lead" data-l="en">The living room is in the Cosy app on the iPhone and the Apple TV. Cosy for Mac and Windows keeps your videos and lends them to the app, at home, over Wi‑Fi; it lives quietly in the menu bar of the Mac, or next to the clock on Windows.</p>
+    <p class="sub"><span data-l="fr">Sur Mac</span><span data-l="en">On a Mac</span></p>
     <div class="steps">
       <div class="step">
         <p data-l="fr"><b>Téléchargez Cosy.dmg</b> avec le bouton ci-dessus, puis ouvrez-le.</p>
@@ -117,12 +136,15 @@
         <p data-l="en"><b>Open Cosy</b> (a tape in the menu bar) and choose the folder of your videos.</p>
       </div>
     </div>
+    <p class="sub"><span data-l="fr">Sous Windows</span><span data-l="en">On Windows</span></p>
+    <p class="lead" data-l="fr"><b>Installez Cosy VHS depuis le Microsoft Store</b> avec le bouton ci-dessus, ouvrez-le (une cassette près de l’horloge) et choisissez le dossier de vos vidéos.</p>
+    <p class="lead" data-l="en"><b>Install Cosy VHS from the Microsoft Store</b> with the button above, open it (a tape next to the clock) and choose the folder of your videos.</p>
   </section>
 
   <section>
     <h2><span data-l="fr">Avec l’iPhone</span><span data-l="en">With the iPhone</span></h2>
-    <p class="lead" data-l="fr">Dans l’appli Cosy de l’iPhone, choisissez <b>Sur un Mac</b> puis <b>Scanner le code</b>. Sur le Mac, cliquez sur <b>Connecter un appareil</b> : le code s’affiche. Vos films restent sur le Mac ; l’iPhone les lit chez vous, par le Wi‑Fi.</p>
-    <p class="lead" data-l="en">In the Cosy app on the iPhone, choose <b>On a Mac</b>, then <b>Scan the code</b>. On the Mac, click <b>Connect a device</b>: the code appears. Your films stay on the Mac; the iPhone plays them at home, over Wi‑Fi.</p>
+    <p class="lead" data-l="fr">Dans l’appli Cosy de l’iPhone, choisissez <b>Sur un ordinateur</b> puis <b>Scanner le code</b>. Sur l’ordinateur (Cosy pour Mac ou Windows), cliquez sur <b>Connecter un appareil</b> : le code s’affiche. Vos films restent sur l’ordinateur ; l’iPhone les lit chez vous, par le Wi‑Fi.</p>
+    <p class="lead" data-l="en">In the Cosy app on the iPhone, choose <b>On a computer</b>, then <b>Scan the code</b>. On the computer (Cosy for Mac or Windows), click <b>Connect a device</b>: the code appears. Your films stay on the computer; the iPhone plays them at home, over Wi‑Fi.</p>
   </section>
 
   <section>
@@ -156,11 +178,14 @@
     const saved = (() => { try { return localStorage.getItem('lang'); } catch { return null; } })();
     // English first, French one click away (and ?lang=fr)
     const want = new URLSearchParams(location.search).get('lang') || saved || 'en';
+    // on Windows: its button first, and the picture of Cosy from the Microsoft Store
+    const win = /Windows/.test(navigator.userAgent);
+    if (win) root.classList.add('win');
     const set = (l) => {
       root.lang = l;
       document.getElementById('lang').textContent = l === 'fr' ? 'English' : 'Français';
       document.title = l === 'fr' ? 'Cosy — votre vidéothèque en VHS et en DVD' : 'Cosy — your video library as VHS and DVD';
-      document.getElementById('scene').src = l === 'fr' ? 'img/scene-fr.jpg' : 'img/scene-en.jpg';
+      document.getElementById('scene').src = `img/scene-${win ? 'win-' : ''}${l === 'fr' ? 'fr' : 'en'}.jpg`;
     };
     set(want === 'en' ? 'en' : 'fr');
     document.getElementById('lang').addEventListener('click', () => {
@@ -168,14 +193,14 @@
       set(l);
       try { localStorage.setItem('lang', l); } catch {}
     });
-    // on an iPhone or an iPad: the Mac is where Cosy for Mac goes; the link is sent there
+    // on an iPhone or an iPad: Cosy for Mac and Windows goes on the computer; the link is sent there
     if (/iPhone|iPad|iPod/.test(navigator.userAgent) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1)) {
       root.classList.add('ios');
     }
     document.getElementById('share').addEventListener('click', async () => {
       const url = 'https://cosy-vhs.github.io/';
       try {
-        if (navigator.share) await navigator.share({ title: root.lang === 'fr' ? 'Cosy pour Mac' : 'Cosy for Mac', url });
+        if (navigator.share) await navigator.share({ title: root.lang === 'fr' ? 'Cosy pour Mac et Windows' : 'Cosy for Mac and Windows', url });
         else { await navigator.clipboard.writeText(url); }
       } catch {}
     });
