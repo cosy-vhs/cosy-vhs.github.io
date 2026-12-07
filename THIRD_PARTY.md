@@ -38,11 +38,14 @@ contenu est inchangé.
 
 ## ffmpeg (non redistribué)
 
-ffmpeg et ffprobe (licence GPL v3 pour les versions « essentials » de gyan.dev ; LGPL/GPL selon la compilation)
-ne sont **pas** dans le dépôt. Cosy utilise l'ffmpeg déjà installé (réglage `ffmpeg.dir`, `PATH`, Homebrew…) ou,
-sous Windows, le lanceur propose de télécharger l'archive officielle de `github.com/GyanD/codexffmpeg` décrite
-dans `tools/ffmpeg.lock.json` (SHA-256 épinglé) vers `tools/ffmpeg/`, dossier ignoré par git. Les licences
-d'ffmpeg accompagnent l'archive téléchargée.
+ffmpeg et ffprobe (LGPL/GPL selon la compilation) ne sont **pas** dans le dépôt. Cosy utilise l'ffmpeg déjà installé
+(réglage `ffmpeg.dir`, `PATH`, Homebrew…) ou, sous Windows, le lanceur propose de télécharger l'archive décrite dans
+`tools/ffmpeg.lock.json` (SHA-256 épinglé) vers `tools/ffmpeg/`, dossier ignoré par git. C'est FFmpeg 9.1 compilé
+par [BtbN/FFmpeg-Builds](https://github.com/BtbN/FFmpeg-Builds) en version « lgpl » « shared » (`ffmpeg.exe`,
+`ffprobe.exe` et les DLL des bibliothèques d'FFmpeg, ni libx264 ni aucune bibliothèque GPL), sous **LGPL 3 ou
+ultérieure** (`--enable-version3`, avec une soixantaine de bibliothèques liées dedans). L'archive vient directement de
+BtbN, Cosy ne la redistribue pas, et sa licence (`LICENSE.txt`) accompagne les fichiers extraits. Cosy pour Windows
+n'embarque pas ce build mais le sien (plus bas).
 
 ## Contenus récupérés à l'exécution (jamais dans le dépôt)
 
@@ -129,6 +132,31 @@ refaire, et donc de relier l'appli à une autre version de la bibliothèque.
   codeur matériel du Mac. La licence accompagne les binaires (`tools/ffmpeg/LICENSE.txt` dans l'appli) ; le
   script permet de les refaire et de les remplacer, conformément à la LGPL.
 
+## Application Windows (Cosy pour Windows) : Python, FFmpeg, .NET et WebView2 livrés
+
+`tools/build_windows_app.ps1` fabrique l'appli et son paquet MSIX, qui contiennent (rien de tout cela n'est dans le
+dépôt) :
+
+- **CPython 3.12** (licence PSF), dans la compilation de python-build-standalone pour Windows (mêmes licences que
+  pour le Mac, ci-dessus), version épinglée par `tools/fetch_python_win.py` ; sa licence est `python/LICENSE.txt`.
+- **FFmpeg 9.1** (LGPL 2.1 ou ultérieure), compilé par `tools/build_ffmpeg_win.sh` depuis la même source officielle
+  que pour le Mac (somme de contrôle vérifiée), avec le compilateur de MSYS2 (`tools/fetch_msys2_win.py`).
+  - Il est **sans composant GPL**, sans libx264 et sans version 3 : l'encodage H.264 passe par le codeur de la carte
+    graphique (NVENC, AMF) ou par Media Foundation (Windows).
+  - Seuls trois éléments viennent d'ailleurs : **zlib** (licence zlib) et les en-têtes de **NVENC** (nv-codec-headers,
+    MIT) et d'**AMF** (MIT), tels que MSYS2 les fournit.
+  - La licence accompagne les binaires (`app/tools/ffmpeg/LICENSE.txt`), et celles des trois autres sont dans
+    `app/tools/ffmpeg/licenses/`.
+  - Conformément à la LGPL, la source d'FFmpeg, celles de zlib et des en-têtes (paquets source de MSYS2 ; pour AMF,
+    les en-têtes eux-mêmes, son paquet source portant tout le kit d'AMD) et les deux scripts sont publiés avec chaque
+    version de l'appli, dans la version `windows-v<version>` du dépôt public du site, que nomme
+    `app/tools/ffmpeg/SOURCE.txt`.
+- **.NET 10** (runtime et Windows Forms, licence MIT, © .NET Foundation et contributeurs), embarqué dans l'appli ;
+  ses licences et les notices de ses propres composants sont dans `licenses/dotnet/` et `licenses/windowsdesktop/`.
+- **Microsoft Edge WebView2 SDK** (`Microsoft.Web.WebView2`, licence de type BSD, © Microsoft) : la bibliothèque qui
+  affiche le panneau dans le moteur WebView2 de Windows (le moteur lui-même vient de Windows et n'est pas livré) ;
+  licence et notice dans `licenses/webview2/`.
+
 ## Outils de développement (non livrés)
 
 - **XcodeGen** (MIT) fabrique le projet Xcode de `apple/` à partir de `apple/project.yml`. Il n'est pas dans le
@@ -138,10 +166,12 @@ refaire, et donc de relier l'appli à une autre version de la bibliothèque.
   textures et le canapé scanné de Poly Haven listés plus haut (CC0), réduits à 1024 px. La texture du bois des
   étagères de l'appli est `dark_wood` (CC0), copiée depuis `web/assets/tex/`.
 
-## Films de la démonstration (appli iPhone, téléchargés à la demande, jamais livrés avec l'appli)
+## Films de la démonstration (applis iPhone et Android, téléchargés à la demande, jamais livrés avec l'appli)
 
-« Télécharger des films libres » récupère sur Wikimedia Commons, en 480p, des films libres partout ; leurs crédits
-sont affichés dans l'appli (Réglages › Les vidéos › Télécharger des films libres) :
+« Télécharger des films libres » récupère en 480p des films libres partout : d'abord depuis une copie identique,
+publiée avec ses crédits dans la version `demo-films` du dépôt public du site
+(https://github.com/cosy-vhs/cosy-vhs.github.io/releases/tag/demo-films), sinon sur Wikimedia Commons, d'où elle vient.
+Leurs crédits sont affichés dans l'appli (Réglages › Les vidéos › Télécharger des films libres) :
 
 | Film | Auteur | Licence |
 |---|---|---|
