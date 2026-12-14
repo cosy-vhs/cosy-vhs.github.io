@@ -1,0 +1,118 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>A Cosy VHS invitation</title>
+<meta name="robots" content="noindex">
+<meta name="referrer" content="no-referrer">
+<meta name="color-scheme" content="dark">
+<meta name="theme-color" content="#120d0a">
+<link rel="icon" href="../img/cosy.png">
+<link rel="apple-touch-icon" href="../img/cosy.png">
+<meta property="og:title" content="A Cosy VHS invitation">
+<meta property="og:description" content="Someone invites you to watch their films in Cosy VHS.">
+<style>
+  /* The invitation of someone far away (docs/CONTRAT.md §2.15): what follows the « # » of the link never leaves the
+     phone (no request carries it), and only a well-formed invitation is handed to the app. */
+  @font-face { font-family: Kalam; src: url("../fonts/Kalam-Bold.ttf") format("truetype"); font-weight: 700; font-display: swap; }
+  :root { --bg: #120d0a; --ink: #f2e5cd; --soft: rgba(242, 229, 205, .72); --faint: rgba(242, 229, 205, .5);
+    --amber: #e8a54a; --amber2: #f4c27a; --line: rgba(242, 229, 205, .12); }
+  * { box-sizing: border-box; }
+  html { -webkit-text-size-adjust: 100%; }
+  body { margin: 0; background: var(--bg); color: var(--ink);
+    font: 17px/1.55 -apple-system, BlinkMacSystemFont, "Segoe UI", system-ui, sans-serif;
+    background-image: radial-gradient(900px 600px at 12% -10%, rgba(255, 176, 96, .16), transparent 60%); }
+  a { color: var(--amber2); }
+  .wrap { max-width: 560px; margin: 0 auto; padding: 44px 22px 40px; }
+  .icon { width: 72px; height: 72px; filter: drop-shadow(0 10px 22px rgba(0, 0, 0, .55)); }
+  h1 { font-family: Kalam, "Marker Felt", cursive; font-weight: 700; font-size: 44px; line-height: 1.05; margin: 12px 0 10px; }
+  .tag { font-size: 19px; color: var(--soft); margin: 0 0 24px; }
+  ol { margin: 0 0 26px; padding-left: 1.2em; color: var(--soft); }
+  ol li { margin-bottom: 12px; }
+  ol b { color: var(--ink); }
+  .open { display: inline-flex; align-items: center; justify-content: center; width: 100%; padding: 16px 28px;
+    border-radius: 999px; background: linear-gradient(180deg, var(--amber2), var(--amber)); color: #2a1a0c;
+    font-weight: 700; font-size: 19px; text-decoration: none;
+    box-shadow: 0 10px 30px rgba(232, 165, 74, .28), inset 0 1px 0 rgba(255, 255, 255, .45); }
+  .meta { color: var(--faint); font-size: 14px; margin-top: 14px; }
+  .bad { color: var(--amber2); }
+  footer { margin-top: 40px; padding-top: 18px; border-top: 1px solid var(--line); color: var(--faint); font-size: 14px;
+    display: flex; justify-content: space-between; align-items: center; gap: 12px; }
+  .lang { background: none; border: 1px solid var(--line); color: var(--soft); border-radius: 999px; padding: 4px 12px;
+    font: inherit; cursor: pointer; }
+  [data-l="fr"] { display: none; }
+  html[lang="fr"] [data-l="fr"] { display: revert; }
+  html[lang="fr"] [data-l="en"] { display: none; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <img class="icon" src="../img/cosy.png" alt="">
+  <h1><span data-l="en">You are invited</span><span data-l="fr">Vous êtes invité</span></h1>
+  <p class="tag">
+    <span data-l="en">Someone invites you to watch their films in Cosy VHS, from their computer, wherever you are.</span>
+    <span data-l="fr">Quelqu’un vous invite à regarder ses films dans Cosy VHS, depuis son ordinateur, où que vous soyez.</span>
+  </p>
+
+  <div id="ok" hidden>
+    <ol>
+      <li>
+        <span data-l="en"><b>Install Tailscale</b> (free, <a href="https://tailscale.com/download">tailscale.com/download</a>)
+          and accept the share they sent you.</span>
+        <span data-l="fr"><b>Installez Tailscale</b> (gratuit, <a href="https://tailscale.com/download">tailscale.com/download</a>)
+          et acceptez le partage qu’on vous a envoyé.</span>
+      </li>
+      <li>
+        <span data-l="en"><b>Install Cosy VHS</b> on this iPhone or iPad
+          (<a href="https://apps.apple.com/app/id6839969816">App Store</a>).</span>
+        <span data-l="fr"><b>Installez Cosy VHS</b> sur cet iPhone ou cet iPad
+          (<a href="https://apps.apple.com/app/id6839969816">App Store</a>).</span>
+      </li>
+      <li>
+        <span data-l="en">Tailscale on, <b>open the invitation</b>:</span>
+        <span data-l="fr">Tailscale allumé, <b>ouvrez l’invitation</b> :</span>
+      </li>
+    </ol>
+    <a class="open" id="open" href="#"><span data-l="en">Open in Cosy</span><span data-l="fr">Ouvrir dans Cosy</span></a>
+    <p class="meta">
+      <span data-l="en">Valid 24 hours, once. Nothing of this link is sent to this site.</span>
+      <span data-l="fr">Valable 24 h, une seule fois. Rien de ce lien n’est envoyé à ce site.</span>
+    </p>
+  </div>
+
+  <p class="bad" id="bad" hidden>
+    <span data-l="en">This invitation link is incomplete: ask for a new one.</span>
+    <span data-l="fr">Ce lien d’invitation est incomplet : demandez-en un nouveau.</span>
+  </p>
+
+  <footer>
+    <span>Cosy VHS</span>
+    <button class="lang" id="lang" type="button"><span data-l="en">Français</span><span data-l="fr">English</span></button>
+  </footer>
+</div>
+<script>
+  (function () {
+    var params = new URLSearchParams(location.hash.slice(1));
+    var get = function (k) { return params.get(k) || ""; };
+    // only what Cosy sends (cosy/api/routes_devices.py, invite): a Tailscale address, a port, a code, a certificate
+    var ok = get("v") === "1"
+      && /^[A-Za-z0-9_-]{16,64}$/.test(get("i"))
+      && /^\d{2,5}$/.test(get("p"))
+      && /^100\.(6[4-9]|[7-9]\d|1[01]\d|12[0-7])\.\d{1,3}\.\d{1,3}$/.test(get("h"))
+      && /^[A-Za-z0-9_-]{43}$/.test(get("f"))
+      && /^[A-Za-z0-9]{0,16}$/.test(get("id"));
+    document.getElementById(ok ? "ok" : "bad").hidden = false;
+    if (ok) {
+      var q = new URLSearchParams();
+      ["v", "i", "p", "h", "id", "f"].forEach(function (k) { if (get(k)) q.set(k, get(k)); });
+      document.getElementById("open").href = "cosy://pair?" + q.toString();
+    }
+    var root = document.documentElement;
+    var choose = function (l) { root.lang = l; document.title = l === "fr" ? "Une invitation Cosy VHS" : "A Cosy VHS invitation"; };
+    choose(/^fr\b/i.test(navigator.language || "") ? "fr" : "en");
+    document.getElementById("lang").addEventListener("click", function () { choose(root.lang === "fr" ? "en" : "fr"); });
+  })();
+</script>
+</body>
+</html>
